@@ -8,24 +8,22 @@ Entry for the make.fun competition `u-kiencx-one-line-language-roast-2f3f1500`.
 
 ## What it does
 
-`main.ts` (Node 22, stdlib only, deterministic — no network, no randomness,
-no input) writes exactly one original one-line joke to `/output/entry.txt`,
-with a built-in self-check that the line is 1–160 characters, a single line,
-and not only white space.
+`main.ts` is a small Node 22 program using only the standard library. It is deterministic, uses no network, no randomness, and no input, and writes exactly one original one-line joke to `/output/entry.txt`. A built-in self-check verifies the line is a single non-empty line within the competition's 1–160 character limit before writing.
 
 ## The joke
 
 > Rust rejected my code, my pull request, and — I'm fairly sure — my personality. The borrow checker is just a code reviewer with a law degree and no friends.
 
-Setup: Rust rejected my code. Payoff: it rejected my personality too — the borrow checker is a code reviewer with a law degree and no friends.
+Setup: Rust rejecting a programmer's code, then the pull request, then — escalating — the programmer themself. Payoff: the borrow checker is reframed as a person, a code reviewer with a law degree and no friends, which explains exactly why it is so strict and so hard to argue with.
 
 ## Run
 
 ```sh
 node main.ts
-cat /output/entry.txt
 ```
+
+This writes the joke to `/output/entry.txt` and prints its character count.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see LICENSE.

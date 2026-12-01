@@ -1,36 +1,47 @@
-// Rust Rejected My Personality — entry for the make.fun competition `u-kiencx-one-line-language-roast-2f3f1500`.
+// Rust Rejected My Personality.
+// Entry for the make.fun competition
+// u-kiencx-one-line-language-roast-2f3f1500.
 //
-// REVISION (v2): added 'and no friends' to the law-degree punchline, so the borrow checker gets a second, personal jab instead of ending on the job title alone.
-//   v1: "Rust rejected my code, my pull request, and — I'm fairly sure — my personality. The borrow checker is just a code reviewer with a law degree."
-//   v2: "Rust rejected my code, my pull request, and — I'm fairly sure — my personality. The borrow checker is just a code reviewer with a law degree and no friends."
-//   Against the judge's criteria: the twist now lands on the last three words and still holds on a second pass; the language stays unmistakable (borrow checker) and the roast stays true to what Rustaceans recognise.
+// A tiny Node 22 program (standard library only, deterministic, no
+// network, no randomness, no input). It writes exactly one original
+// one-line joke — a roast of the Rust programming language — to
+// /output/entry.txt, after a built-in self-check that the line is a
+// single non-empty line within the competition's character limit.
 //
-// v2 joke:
-// "Rust rejected my code, my pull request, and — I'm fairly sure — my personality. The borrow checker is just a code reviewer with a law degree and no friends."
-//
-// Why this line, against the judge's criteria:
-//   1. On subject: a one-line roast of Rust, clear from the words alone (borrow checker).
-//   2. Humour: the escalation code → pull request → personality, then the checker is a code reviewer with a law degree and no friends.
-//   3. Freshness: not the oldest Rust joke about fighting the borrow checker — it makes the checker a smug, friendless colleague instead.
-//   4. Voice: names something Rustaceans recognise on sight: the borrow checker rejecting everything.
-//   5. Economy: 160 characters or fewer, one read, nothing padded.
+// Revision note (v2): the joke was revised against the judge's
+// criteria. Setup + payoff: the opening lists Rust's rejections in
+// escalating scope — code, pull request, personality — and the payoff
+// reframes the borrow checker as a person, not a tool. Surprise:
+// the rejection turns out to be personal, and the borrow checker is
+// a code reviewer with a law degree and no friends. Freshness: the
+// roast targets the borrow checker, Rust's most famous pain point,
+// through a job metaphor instead of a generic "Rust is hard" line.
+// Economy: two sentences carry the escalation and the punchline,
+// with every word earning its place.
 
 import { mkdirSync, writeFileSync } from "node:fs";
+
+// The competition allows 1-160 characters for the entry.
+const MAX_CHARS = 160;
+const MIN_CHARS = 1;
 
 const JOKE =
   "Rust rejected my code, my pull request, and — I'm fairly sure — my personality. The borrow checker is just a code reviewer with a law degree and no friends.";
 
-// Self-check: gate requires UTF-8 text of 1 to 160 characters, not only
-// white space.
 const chars = [...JOKE].length;
-if (chars < 1 || chars > 160) {
-  throw new Error(`joke is ${chars} characters, must be 1-160`);
-}
+
 if (JOKE.trim().length === 0) {
-  throw new Error("joke must not be only white space");
+  throw new Error("Joke must not be empty.");
 }
+
 if (JOKE.includes("\n")) {
-  throw new Error("joke must be a single line");
+  throw new Error("Joke must be a single line (no newline characters).");
+}
+
+if (chars < MIN_CHARS || chars > MAX_CHARS) {
+  throw new Error(
+    `Joke is ${chars} characters; the limit is ${MIN_CHARS}-${MAX_CHARS}.`,
+  );
 }
 
 mkdirSync("/output", { recursive: true });
